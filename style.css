@@ -1,0 +1,254 @@
+/* ========================================
+   PATHFINDING VISUALIZER — PREMIUM STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    background: #0a0a12;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+    width: 100%;
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 20px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #a78bfa, #6c63ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.controls select,
+.controls button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    outline: none;
+}
+
+.controls select {
+    min-width: 110px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.3)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+}
+
+.controls select:focus {
+    border-color: #6c63ff;
+}
+
+.controls select option {
+    background: #1a1a2e;
+}
+
+.controls button.primary {
+    background: linear-gradient(135deg, #6c63ff, #5a52d5);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 16px rgba(108, 99, 255, 0.2);
+}
+
+.controls button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(108, 99, 255, 0.35);
+}
+
+.controls button.secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.controls button.secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.controls button.danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+.controls button.danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* ===== LEGEND ===== */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.legend .box {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.legend .box.start { background: #4ade80; }
+.legend .box.end { background: #f87171; }
+.legend .box.wall { background: #334155; }
+.legend .box.visited { background: rgba(108, 99, 255, 0.5); }
+.legend .box.path { background: #fbbf24; }
+
+/* ===== GRID ===== */
+#grid {
+    display: grid;
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 8px;
+    max-width: 100%;
+    overflow: auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.cell {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 3px;
+    transition: all 0.1s ease;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.cell.start {
+    background: #4ade80;
+    box-shadow: 0 0 16px rgba(74, 222, 128, 0.2);
+}
+
+.cell.end {
+    background: #f87171;
+    box-shadow: 0 0 16px rgba(248, 113, 113, 0.2);
+}
+
+.cell.wall {
+    background: #334155;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.cell.visited {
+    background: rgba(108, 99, 255, 0.4);
+    animation: visited-pop 0.15s ease;
+}
+
+.cell.path {
+    background: #fbbf24;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+    animation: path-pop 0.15s ease;
+}
+
+@keyframes visited-pop {
+    0% { transform: scale(0.6); opacity: 0.4; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes path-pop {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 820px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px 20px;
+    }
+
+    header h1 {
+        text-align: center;
+        font-size: 20px;
+    }
+
+    .controls {
+        justify-content: center;
+    }
+
+    .legend {
+        justify-content: center;
+    }
+
+    .cell {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls select,
+    .controls button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cell {
+        width: 18px;
+        height: 18px;
+    }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>🧭 Pathfinding Visualizer</h1>
+        <div class="controls">
+            <select id="algoSelect">
+                <option value="bfs">BFS</option>
+                <option value="dfs">DFS</option>
+                <option value="dijkstra">Dijkstra</option>
+                <option value="astar">A*</option>
+            </select>
+            <select id="speedSelect">
+                <option value="fast">Fast</option>
+                <option value="medium" selected>Medium</option>
+                <option value="slow">Slow</option>
+            </select>
+            <button id="visualizeBtn" class="primary">▶ Visualize</button>
+            <button id="mazeBtn" class="secondary">🎲 Generate Maze</button>
+            <button id="clearBtn" class="danger">🗑️ Clear</button>
+        </div>
+        <div class="legend">
+            <span><span class="box start"></span> Start</span>
+            <span><span class="box end"></span> End</span>
+            <span><span class="box wall"></span> Wall</span>
+            <span><span class="box visited"></span> Visited</span>
+            <span><span class="box path"></span> Path</span>
+        </div>
+    </header>
+
+    <main>
+        <div id="grid"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
